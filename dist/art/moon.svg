@@ -1,0 +1,12 @@
+<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="edge" x1="0" x2=".32" y2="1"><stop stop-color="#fff5bf"/><stop offset=".58" stop-color="#ffb747"/><stop offset="1" stop-color="#b35816"/></linearGradient>
+<radialGradient id="lit" cx=".28" cy=".29" r=".75"><stop stop-color="#fff6c1"/><stop offset=".39" stop-color="#ffe191"/><stop offset=".77" stop-color="#ffbc55"/><stop offset="1" stop-color="#e58029"/></radialGradient>
+<radialGradient id="star" cx=".35" cy=".26" r=".9"><stop stop-color="#fffedf"/><stop offset=".54" stop-color="#ffe09b"/><stop offset="1" stop-color="#ffa943"/></radialGradient>
+<path id="s" d="M0 -16 Q2 -16 4 -8 Q5 -4 13 -2 Q20 0 12 3 Q5 4 3 12 Q0 21 -3 12 Q-4 5 -12 3 Q-20 0 -12 -3 Q-4 -5 -3 -12 Q-2 -16 0 -16Z"/>
+</defs>
+<path fill="url(#edge)" d="M38 5Q44 5 41 13C28 49 57 71 83 60Q92 57 87 67C65 105 3 94 4 48Q5 16 38 5"/>
+<path fill="url(#lit)" d="M36 6Q42 4 39 12C25 48 53 73 82 61Q90 58 85 65C61 97 6 90 5 46Q6 16 36 6"/>
+<path d="M13 44Q14 24 33 14" stroke="#fffde1" opacity=".8" fill="none" stroke-width="4" stroke-linecap="round"/>
+<g fill="url(#star)"><use href="#s" transform="translate(63 31) scale(1.13)"/><use href="#s" transform="translate(83 9) scale(.43)"/><use href="#s" transform="translate(86 45) scale(.46)"/></g>
+</svg>

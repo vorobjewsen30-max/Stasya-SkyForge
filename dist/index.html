@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#25160f">
+  <meta name="description" content="Погладь таксу Стасю, причеши её мягкой щёткой и угости печеньем.">
+  <title>Стася 2 · SkyForge</title>
+  <link rel="icon" href="art/paw.svg">
+  <link rel="preload" href="art/stasya.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/caveat.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<svg id="shapes" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9a1 1 0 0 1 1-1h3l4.4-3.55c.68-.54 1.6-.13 1.6.78v13.54c0 .9-.92 1.32-1.6.78L7 16H4a1 1 0 0 1-1-1Z"/><path d="M16.4 8.9a4.4 4.4 0 0 1 0 6.2M19.2 5.95a8.6 8.6 0 0 1 0 12.1"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9a1 1 0 0 1 1-1h3l4.4-3.55c.68-.54 1.6-.13 1.6.78v13.54c0 .9-.92 1.32-1.6.78L7 16H4a1 1 0 0 1-1-1Z"/><path d="m17 9.5 5 5m0-5-5 5"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M2 9a2.5 2.5 0 0 1 2.5-2.5H7L8.5 4a1.5 1.5 0 0 1 1.25-.7h4.5a1.5 1.5 0 0 1 1.25.7L17 6.5h2.5A2.5 2.5 0 0 1 22 9v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18Z"/><circle cx="12" cy="13" r="4.25"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M9 4H5.4A1.4 1.4 0 0 0 4 5.4V9m11-5h3.6A1.4 1.4 0 0 1 20 5.4V9M4 15v3.6A1.4 1.4 0 0 0 5.4 20H9m11-5v3.6a1.4 1.4 0 0 1-1.4 1.4H15"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m-5 11v-5h5M9 20v-5H4"/></symbol>
+    <symbol id="controls" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.6"/><circle cx="15.5" cy="17" r="2.6"/></symbol>
+    <symbol id="heart" viewBox="0 0 32 30"><path fill="currentColor" stroke="none" d="M16 28.7C13.2 27.1.6 17.6.6 9.75.6.2 12.15-1.6 16 5.75 20.25-1.65 31.4.3 31.4 9.7c0 8.2-12.14 17.23-15.4 19Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  </defs>
+</svg>
+<main id="scene">
+  <div id="world" tabindex="0" role="application" aria-label="Такса Стася. Води пальцем или мышью по шерсти. Клавиши один, два и три выбирают действие, пробел выполняет его.">
+    <canvas id="room"></canvas>
+    <canvas id="puppy"></canvas>
+    <canvas id="dusk"></canvas>
+    <canvas id="fx"></canvas>
+  </div>
+  <div id="shade"></div>
+  <header id="hud">
+    <section id="info" aria-label="Настроение Стаси">
+      <h1>Стася<svg viewBox="0 0 40 39" aria-hidden="true"><path d="M5 16C4 11 5 5 6 3M14 20q4-7 12-10M18 29q9-2 15 0"/></svg></h1>
+      <div id="mood">
+        <svg id="heart-icon" viewBox="0 0 32 30" aria-hidden="true"><use href="#heart"/></svg>
+        <div id="track" role="meter" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Удовольствие"><i></i></div>
+        <span id="feeling" aria-live="polite">Спокойна</span>
+      </div>
+    </section>
+    <div id="utilities">
+      <button class="round" id="sound" aria-label="Выключить звук" title="Выключить звук"><svg><use href="#volume"/></svg></button>
+      <button class="round" id="camera-button" aria-label="Сфотографировать" title="Сфотографировать"><svg><use href="#camera"/></svg></button>
+      <button class="round" id="settings-button" aria-label="Настройки" title="Настройки" aria-controls="settings" aria-expanded="false"><svg><use href="#controls"/></svg></button>
+      <button class="round" id="fullscreen" aria-label="На весь экран" title="На весь экран"><svg><use href="#full"/></svg></button>
+    </div>
+  </header>
+  <div id="hint" aria-hidden="true">
+    <div><span>Погладь меня</span> <svg class="tiny" viewBox="0 0 32 30"><use href="#heart"/></svg></div>
+    <svg class="curve" viewBox="0 0 117 50"><path d="M3 6C17 35 66 52 112 13M91 13.5Q105 14 112 12Q112 22 106 32"/></svg>
+  </div>
+  <section id="tools" aria-label="Выбери действие">
+    <button class="tool" aria-pressed="true" data-id="0" aria-keyshortcuts="1">
+      <span class="tray"><img draggable="false" alt="" src="art/tool-0.webp"></span>
+      <span>Гладить</span>
+    </button>
+    <button class="tool" aria-pressed="false" data-id="1" aria-keyshortcuts="2">
+      <span class="tray"><img draggable="false" alt="" src="art/tool-1.webp"></span>
+      <span>Чесать</span>
+    </button>
+    <button class="tool" aria-pressed="false" data-id="2" aria-keyshortcuts="3">
+      <span class="tray"><img draggable="false" alt="" src="art/tool-2.webp"></span>
+      <span>Угостить</span>
+    </button>
+    <button class="tool" id="sleep" aria-pressed="false" aria-keyshortcuts="4" title="Приглушить свет и убаюкать Стасю">
+      <span class="tray"><img draggable="false" alt="" src="art/moon.svg"></span>
+      <span id="sleep-label">Убаюкать</span>
+    </button>
+  </section>
+  <aside id="settings" hidden aria-labelledby="prefTitle">
+    <div class="panel-top"><h2 id="prefTitle">Настройки</h2><button class="close" aria-label="Закрыть настройки"><svg><use href="#close"/></svg></button></div>
+    <label for="loudness">Громкость <output id="volume-number">65%</output></label>
+    <input id="loudness" type="range" min="0" max="100" value="65" step="1">
+    <label for="zoom">Приближение <output id="zoom-number">1×</output></label>
+    <input id="zoom" type="range" min="100" max="185" value="100" step="1">
+    <label>Сердечки <input id="effects" role="switch" type="checkbox" checked></label>
+    <label>Подсказки <input id="tips" role="switch" type="checkbox" checked></label>
+    <a class="source" href="Stasya-SkyForge.zip" download><svg><use href="#save"/></svg>Исходники на SkyForge</a>
+    <button id="restart">Начать заново</button>
+  </aside>
+  <div id="flash"></div>
+  <dialog id="picture" aria-label="Снимок Стаси">
+    <img id="snapshot" alt="Фото Стаси на диване">
+    <div><a id="download" download="Стася.jpg"><svg><use href="#save"/></svg>Сохранить фото</a>
+    <button id="back">Вернуться</button></div>
+    <button class="close round" aria-label="Закрыть снимок"><svg><use href="#close"/></svg></button>
+  </dialog>
+  <noscript>Чтобы поиграть со Стасей, включи JavaScript.</noscript>
+</main>
+</body>
+</html>
